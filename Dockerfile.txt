@@ -1,0 +1,18 @@
+# Використовуємо офіційний легкий образ Python
+FROM python:3.11-slim
+
+# Встановлюємо робочу папку всередині контейнера
+WORKDIR /app
+
+# Копіюємо requirements.txt і встановлюємо бібліотеки
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Копіюємо весь наш код у контейнер
+COPY . .
+
+# Відкриваємо порт, який використовує Streamlit за замовчуванням
+EXPOSE 8501
+
+# Команда для запуску Streamlit всередині Hugging Face
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
