@@ -1,0 +1,7 @@
+streamlit
+pandas
+numpy
+plotly
+google-cloud-storage
+yfinance
+xgboost
